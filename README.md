@@ -36,7 +36,7 @@
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=28&pause=1000&color=378ADD&center=true&vCenter=true&width=600&lines=Tech+Stack" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=28&pause=1000&color=FFFFFF&center=true&vCenter=true&width=600&lines=Tech+Stack" alt="Typing SVG" />
 
 ### Languages & Frameworks
 
