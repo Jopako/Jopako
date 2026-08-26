@@ -1,7 +1,7 @@
 <div align="center">
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=28&pause=1000&color=378ADD&center=true&vCenter=true&width=435&lines=Ol%C3%A1%2C+sou+Jo%C3%A3o+Paulo;React+Developer;CS+Student" alt="Typing SVG" />
 <p>
-  Estudante de Ciência da Computação com foco em <strong>React</strong> e desenvolvimento web.<br/>
+  Estudante de Ciência da Computação com foco em <strong>Java,React,C#</strong> e desenvolvimento web.<br/>
   Sempre criando projetos criativos que exploram novas tecnologias e toda minha criatividade.
 </p>
   
@@ -26,7 +26,7 @@
 
 <p align="center">
   <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=react,js,java,c" />
+    <img src="https://skillicons.dev/icons?i=react,js,java,c#" />
   </a>
 </p>
 
