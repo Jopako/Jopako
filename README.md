@@ -20,17 +20,17 @@
   </a>
 </p>
 
+<h2>About Me</h2>
+
+<p>
+  Computer Science student<br/>
+  Interested in <strong>software development and web applications</strong><br/>
+  Always looking to learn and explore new technologies<br/>
+  I enjoy learning by building projects and solving problems<br/>
+  Currently improving my skills in <strong>Java, C#, JavaScript, and web development</strong>
+</p>
+
 </div>
-
----
-
-## About Me
-
-* Computer Science student
-* Interested in **software development and web applications**
-* Always looking to learn and explore new technologies
-* I enjoy learning by building projects and solving problems
-* Currently improving my skills in **Java, C#, JavaScript, and web development**
 
 ---
 
