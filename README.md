@@ -1,68 +1,46 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=28&pause=1000&color=378ADD&center=true&vCenter=true&width=600&lines=Hello%2C+I'm+Jo%C3%A3o+Paulo;Computer+Science+Student;Software+Developer;Always+Learning+%26+Building" alt="Typing SVG" />
-
-<br/>
-
-<p>
-  Computer Science student passionate about technology,
-  software development, and building projects.<br/>
-  I enjoy turning ideas into applications and exploring new technologies
-  through hands-on projects.
-</p>
-
-<p>
-  <a href="mailto:joaopk.ifc@gmail.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-  <a href="https://www.linkedin.com/in/joao-paulo-kowalski">
-    <img src="https://img.shields.io/badge/Linkedin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-</p>
-
-<h2>About Me</h2>
-
-<p>
-  Computer Science student<br/>
-  Interested in <strong>software development and web applications</strong><br/>
-  Always looking to learn and explore new technologies<br/>
-  I enjoy learning by building projects and solving problems<br/>
-  Currently improving my skills in <strong>Java, C#, JavaScript, and web development</strong>
-</p>
+<img src="profile/header.svg" width="100%" alt="João Paulo Kowalski. Computer Science student and software developer, always learning and building." />
 
 </div>
 
----
+<h3 align="center"><img src="profile/title-about.svg" width="880" alt="About me" /></h3>
 
-<div align="center">
-
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=28&pause=1000&color=FFFFFF&center=true&vCenter=true&width=600&lines=Tech+Stack" alt="Typing SVG" />
-
-### Languages & Frameworks
-
-<p>
-  <img src="https://skillicons.dev/icons?i=java,cs,js,react,nodejs,spring" />
+<p align="center">
+  <img src="profile/about.svg" width="880" alt="I enjoy turning ideas into applications and exploring new technologies through hands-on projects. Studying Computer Science, focused on software development and web applications, currently improving my Java, C#, JavaScript and web development skills." />
 </p>
 
-### Databases
+<h3 align="center"><img src="profile/title-stack.svg" width="880" alt="Tech stack" /></h3>
 
-<p>
-  <img src="https://skillicons.dev/icons?i=postgres,mongodb,sqlite,mysql" />
+<p align="center">
+  <img src="profile/stack.svg" width="880" alt="Java, C#, JavaScript, React, Node.js, Spring, PostgreSQL, MongoDB, SQLite, MySQL, Git, GitHub, Docker, Linux, Windows and VS Code" />
 </p>
 
-### Tools & Technologies
+<h3 align="center"><img src="profile/title-projects.svg" width="880" alt="Projects" /></h3>
 
-<p>
-  <img src="https://skillicons.dev/icons?i=git,github,docker,linux,windows,vscode" />
+<!-- projects:start -->
+<p align="center">
+  <a href="https://github.com/Jopako?tab=repositories">See all my repositories</a>
+</p>
+<!-- projects:end -->
+
+<h3 align="center"><img src="profile/title-year.svg" width="880" alt="My year in the sun" /></h3>
+
+<p align="center">
+  <img src="profile/year.svg" width="880" alt="My GitHub contributions over the last year, drawn as a sun with one ray per week" />
+</p>
+<p align="center">
+  <img src="profile/langs.svg" width="880" alt="Languages across my repositories" />
 </p>
 
-</div>
+<h3 align="center"><img src="profile/title-contact.svg" width="880" alt="Contact" /></h3>
 
----
+<p align="center">
+  <a href="mailto:joaopk.ifc@gmail.com"><img src="profile/btn-email.svg" height="48" alt="Email" /></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/joao-paulo-kowalski"><img src="profile/btn-linkedin.svg" height="48" alt="LinkedIn" /></a>
+</p>
 
-<div align="center">
+<p align="center"><em>“A liberdade é como o sol: o bem maior do mundo.”</em><br/>Jorge Amado, <em>Capitães da Areia</em></p>
 
-<p> <mark>“A liberdade é como o sol: o bem maior do mundo.”
-— Jorge Amado, Capitães da Areia</mark> </p>
-
-</div>
+<img src="profile/footer.svg" width="100%" alt="" />
