@@ -20,7 +20,16 @@
 
 <!-- projects:start -->
 <p align="center">
-  <a href="https://github.com/Jopako?tab=repositories">See all my repositories</a>
+  <a href="https://github.com/Jopako/Perceptron-em-Astros-Luminosos"><img src="profile/project-1.svg" width="49%" alt="Perceptron-em-Astros-Luminosos." /></a>
+  <a href="https://github.com/Jopako/Altas"><img src="profile/project-2.svg" width="49%" alt="Altas." /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Jopako/Aupostomato"><img src="profile/project-3.svg" width="49%" alt="Aupostomato." /></a>
+  <a href="https://github.com/Jopako/Bikes"><img src="profile/project-4.svg" width="49%" alt="Bikes." /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Jopako/GAPI"><img src="profile/project-5.svg" width="49%" alt="GAPI." /></a>
+  <a href="https://github.com/Jopako/UsaAI"><img src="profile/project-6.svg" width="49%" alt="UsaAI." /></a>
 </p>
 <!-- projects:end -->
 
