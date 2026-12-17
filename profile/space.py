@@ -1,66 +1,74 @@
-"""Planetas, estrelas e foguete: as pecas do tema espacial."""
+"""O sistema solar do banner: oito planetas em orbita, na ordem real."""
 import math
 import random
 
-from ink import DEEP, EMBER, MIST, SAND, SUN
+from ink import SAND, SUN
 
-SKY = "#8FD0DE"
+TILT = -14        # inclinacao do plano das orbitas, em graus
+FLAT = .5         # achatamento: 1 = visto de cima
+
+# nome, raio da orbita, raio do planeta, cor clara, cor escura, volta (s), posicao inicial (0 a 1)
+# Tamanhos e periodos sao comprimidos, mas a ordem entre eles e a verdadeira.
+PLANETS = [
+    ("Mercury", 64, 4, "#C9BFB2", "#7D746A", 14, .62),
+    ("Venus", 91, 7, "#F0D9A0", "#B98B45", 22, .12),
+    ("Earth", 119, 7.5, "#6FB6E0", "#1F5F96", 30, .83),
+    ("Mars", 146, 5.5, "#E5875C", "#A2452A", 42, .40),
+    ("Jupiter", 186, 17, "#E9CDA6", "#B07C52", 80, .07),
+    ("Saturn", 229, 13, "#EBD59C", "#B2915A", 115, .56),
+    ("Uranus", 266, 10, "#B4E1E4", "#5FA3B0", 160, .90),
+    ("Neptune", 298, 9.5, "#6C8FE8", "#2F4CA6", 210, .30),
+]
 
 
 def stars(c, n, w, h, skip=lambda x, y: False):
-    """Estrelas em posicoes fixas; uma em cada cinco cintila."""
-    c.css.append("@keyframes tw{50%{opacity:.15}}.tw{animation:tw 4s ease-in-out infinite}")
+    c.css.append("@keyframes tw{50%{opacity:.15}}.tw{animation:tw 5s ease-in-out infinite}")
     rnd = random.Random(c.title)      # mesmo titulo, mesmo ceu
     for i in range(n):
         x, y = rnd.uniform(6, w - 6), rnd.uniform(6, h - 6)
         if skip(x, y):
             continue
-        tw = f'class="tw" style="animation-delay:-{i % 7 * .6:.1f}s"' if i % 5 == 0 else ""
-        c.add(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{1 + i % 4 * .4:.1f}" fill="{SAND}" '
-              f'opacity="{.4 + i % 4 * .18:.2f}" {tw}/>')
+        tw = f'class="tw" style="animation-delay:-{i % 7 * .7:.1f}s"' if i % 6 == 0 else ""
+        c.add(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{.7 + i % 4 * .25:.2f}" fill="{SAND}" '
+              f'opacity="{.25 + i % 4 * .16:.2f}" {tw}/>')
 
 
-def planet(kind, x, y, r, base, mark, uid="p"):
-    """kind: bands (gasoso), craters (rochoso), ring (com anel) ou land (continentes)."""
-    k = r / 100
-    inside = {
-        "bands": '<path d="M-100 -52Q0 -34 100 -56V-30Q0 -8 -100 -28Z"/><path d="M-100 6Q0 26 100 2V14Q0 40 -100 20Z"/>'
-                 '<path d="M-100 52Q0 74 100 50V100H-100Z"/><ellipse cx="34" cy="-4" rx="17" ry="8"/>',
-        "craters": '<circle cx="-34" cy="-30" r="22"/><circle cx="30" cy="-52" r="11"/><circle cx="26" cy="18" r="28"/>'
-                   '<circle cx="-44" cy="34" r="12"/><circle cx="-8" cy="66" r="15"/><circle cx="72" cy="-18" r="9"/>',
-        "land": '<path d="M-100 -40Q-70 -84 -22 -80Q2 -62 -20 -44Q-8 -22 -38 -14Q-46 12 -66 2Q-92 -8 -100 -40Z"/>'
-                '<path d="M12 -18Q40 -44 82 -30Q110 0 84 36Q62 74 40 60Q42 30 22 22Q4 6 12 -18Z"/>'
-                '<path d="M-52 40Q-26 24 -10 46Q-14 78 -34 86Q-56 70 -52 40Z"/>',
-        "ring": '<path d="M-100 -66H100V-52H-100Z" opacity=".55"/><path d="M-100 62H100V74H-100Z" opacity=".55"/>',
-    }[kind]
-    ring = ""
-    if kind == "ring":   # a metade de cima passa por tras do planeta
-        arc = '<path d="M-176 0A176 44 0 0 {s} 176 0" fill="none" stroke="{c}" stroke-width="16"/>'
-        ring = (arc.format(s=1, c=mark), arc.format(s=0, c=mark))
-    back, front = ring or ("", "")
-    return (f'<g transform="translate({x:.1f} {y:.1f}) rotate({-16 if kind != "land" else 0}) scale({k:.3f})">{back}'
-            f'<clipPath id="{uid}"><circle r="100"/></clipPath><circle r="100" fill="{base}"/>'
-            f'<g clip-path="url(#{uid})" fill="{mark}">{inside}</g>{front}</g>')
+def ellipse(r):
+    """Orbita ja inclinada, percorrida no sentido horario."""
+    a = math.radians(TILT)
+    x, y = r * math.cos(a), r * math.sin(a)
+    return (f"M{x:.1f} {y:.1f}A{r} {r*FLAT:.1f} {TILT} 0 1 {-x:.1f} {-y:.1f}"
+            f"A{r} {r*FLAT:.1f} {TILT} 0 1 {x:.1f} {y:.1f}Z")
 
 
-def rays(n, r, share=.5):
-    out = []
-    for i in range(n):
-        a = 2 * math.pi * i / n
-        b = a + 2 * math.pi / n * share
-        out.append(f"M0 0L{r*math.cos(a):.0f} {r*math.sin(a):.0f}L{r*math.cos(b):.0f} {r*math.sin(b):.0f}Z")
-    return "".join(out)
-
-
-def rocket(x, y, k, angle, flame=True):
-    """Aponta para cima quando angle = 0; (x, y) e a base."""
-    fire = (f'<g class="fire"><path d="M-13 0Q-16 26 0 52Q16 26 13 0Z" fill="{EMBER}"/>'
-            f'<path d="M-6 0Q-8 14 0 28Q8 14 6 0Z" fill="{SUN}"/></g>') if flame else ""
-    return (f'<g transform="translate({x} {y}) rotate({angle}) scale({k})">{fire}'
-            f'<path d="M-18 -44L-40 -12V10L-14 -4ZM18 -44L40 -12V10L14 -4Z" fill="{EMBER}"/>'
-            f'<path d="M0 -118Q30 -84 22 -34L15 0H-15L-22 -34Q-30 -84 0 -118Z" fill="{SAND}"/>'
-            f'<path d="M0 -118Q15 -101 21 -82H-21Q-15 -101 0 -118Z" fill="{EMBER}"/>'
-            f'<circle cy="-56" r="10" fill="{DEEP}"/><circle cy="-56" r="6" fill="{SKY}"/></g>')
-
-
-FIRE = "@keyframes fire{50%{transform:scaleY(.7)}}.fire{animation:fire .35s ease-in-out infinite}"
+def solar_system(c, cx, cy):
+    c.defs.append(
+        f'<radialGradient id="glow"><stop offset="0" stop-color="{SUN}" stop-opacity=".55"/>'
+        f'<stop offset=".3" stop-color="#F08A2C" stop-opacity=".1"/><stop offset="1" stop-color="#F08A2C" stop-opacity="0"/></radialGradient>'
+        '<radialGradient id="sun"><stop offset="0" stop-color="#FFF6DC"/><stop offset=".55" stop-color="#FFD257"/>'
+        '<stop offset="1" stop-color="#F79A2B"/></radialGradient>'
+        # sombra: clara do lado que olha para o sol (embaixo, no eixo do movimento)
+        '<linearGradient id="night" x1="0" y1="1" x2="0" y2="0"><stop offset=".35" stop-color="#050B18" stop-opacity="0"/>'
+        '<stop offset=".8" stop-color="#050B18" stop-opacity=".8"/></linearGradient>')
+    c.add(f'<g transform="translate({cx} {cy})"><circle r="200" fill="url(#glow)"/>')
+    for name, r, *_ in PLANETS:
+        c.add(f'<path d="{ellipse(r)}" fill="none" stroke="{SAND}" stroke-opacity=".2"/>')
+    c.add('<circle r="25" fill="url(#sun)"/>')
+    for name, r, size, light, dark, secs, start in PLANETS:
+        def moving(body, rotate="0"):
+            return (f'<g>{body}<animateMotion dur="{secs}s" begin="-{secs*start:.2f}s" repeatCount="indefinite" '
+                    f'rotate="{rotate}" path="{ellipse(r)}"/></g>')
+        c.defs.append(f'<radialGradient id="{name}"><stop offset=".3" stop-color="{light}"/>'
+                      f'<stop offset="1" stop-color="{dark}"/></radialGradient>')
+        body = f'<circle r="{size}" fill="url(#{name})"/>'
+        front = ""
+        if name == "Jupiter":
+            c.defs.append(f'<clipPath id="jup"><circle r="{size}"/></clipPath>')
+            body += ('<g clip-path="url(#jup)" fill="#8E5A3A" opacity=".55"><path d="M-20 -8H20V-4.500H-20Z"/>'
+                     '<path d="M-20 2H20V6.500H-20Z"/><path d="M-20 11H20V13H-20Z"/></g><ellipse cx="6" cy="4.500" rx="3.600" ry="2" fill="#B4472B"/>')
+        if name == "Saturn":
+            arc = ('<path transform="rotate(-18)" d="M-27 0A27 8 0 0 {} 27 0" fill="none" stroke="#D9C08A" stroke-width="5"/>'
+                   '<path transform="rotate(-18)" d="M-27 0A27 8 0 0 {} 27 0" fill="none" stroke="#6E5836" stroke-width=".9"/>')
+            body, front = arc.format(1, 1) + body, arc.format(0, 0)
+        c.add(moving(body) + moving(f'<circle r="{size+.3}" fill="url(#night)"/>', "auto") + (moving(front) if front else ""))
+    c.add("</g>")

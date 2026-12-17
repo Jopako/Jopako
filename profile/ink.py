@@ -19,7 +19,7 @@ EMBER = "#F0603A"   # brasa, fim de tarde
 MIST = "#A9BDCF"    # texto secundario
 LINE = "#2B4565"    # divisorias
 
-# fontes: "d" = titulo, "t" = texto, "b" = texto em negrito
+# fontes: "d" = titulo, "t" = texto, "b" = negrito, "m" = codigo
 def measure(s, size, font="t", ls=0):
     g = GLYPHS[font]
     return sum(g[c][0] * size / 1000 + ls for c in s if c in g)

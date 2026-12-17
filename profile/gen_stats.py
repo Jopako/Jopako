@@ -19,7 +19,6 @@ from pathlib import Path
 
 from config import IGNORED_LANGS, MAX_PROJECTS, PROJECTS, USER
 from ink import EMBER, INK, LINE, MIST, OUT, SAND, SEA, SUN, Canvas, fit, measure, wrap
-from space import planet
 
 README = OUT.parent / "README.md"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -76,7 +75,12 @@ def collect(token):
     public = [r for r in repos if not r["isPrivate"] and r["name"].lower() != USER.lower()]
     if PROJECTS:
         by_name = {r["name"].lower(): r for r in public}
-        chosen = [by_name[n.lower()] for n in PROJECTS if n.lower() in by_name]
+        chosen = []
+        for repo, title, desc in PROJECTS:
+            if repo.lower() in by_name:
+                chosen.append({**by_name[repo.lower()], "title": title, "description": desc})
+            else:
+                print(f"aviso: {repo} nao e um repositorio publico de {USER}; card omitido")
     else:
         pins = [p for p in gql(Q_PINS, token, u=USER)["pinnedItems"]["nodes"]
                 if p and not p["isPrivate"] and p["name"].lower() != USER.lower()]
@@ -89,9 +93,10 @@ def collect(token):
         "commits": year["totalCommitContributions"], "prs": year["totalPullRequestContributions"],
         "repos": len(repos), "since": me["createdAt"][:4],
         "langs": sorted(([k, v * 100 / whole] for k, v in share.items()), key=lambda x: -x[1]),
-        "projects": [{"name": r["name"], "url": r["url"], "desc": r["description"] or "",
+        "projects": [{"title": r.get("title") or r["name"].replace("-", " ").replace("_", " "), "url": r["url"], "desc": r["description"] or "",
                       "stars": r["stargazerCount"], "pushed": r["pushedAt"],
-                      "langs": [e["node"]["name"] for e in r["languages"]["edges"][:3]]}
+                      "langs": [e["node"]["name"] for e in r["languages"]["edges"]
+                                if e["node"]["name"] not in IGNORED_LANGS][:3]}
                      for r in chosen[:MAX_PROJECTS]],
     }
 
@@ -177,26 +182,20 @@ def languages(d):
 
 
 def project(i, p):
-    c = Canvas(430, 214, f"{p['name']}: {p['desc']}" if p["desc"] else p["name"])
-    sky = [SUN, EMBER, "#8FD0DE"][i % 3]
-    c.rect(0, 0, 430, 214, INK)
-    # cada projeto e um planeta no horizonte
-    c.rect(0, 0, 430, 72, sky)
-    kind = ["ring", "craters", "land", "bands"][i % 4]
-    c.add(planet(kind, 366, *((37, 22) if kind == "ring" else (62, 30)), INK, [EMBER, SEA, SUN][i % 3]))
-    c.rect(0, 72, 430, 142, INK)
-    title = p["name"].replace("_", " ").replace("-", " ")
-    size = max(17, min(25, 25 * 290 / max(measure(title, 25, "d"), 1)))
-    c.text(24, 47, fit(title, size, 290, "d"), size, INK, "d")
-    desc = p["desc"] or "Open the repository to see the code."
-    for j, ln in enumerate(wrap(desc, 16, 382, max_lines=3)):
-        c.text(24, 104 + j * 23, ln, 16, SAND)
+    c = Canvas(430, 204, f"{p['title']}: {p['desc']}" if p["desc"] else p["title"], 14)
+    c.rect(0, 0, 430, 204, INK)
+    c.rect(.5, .5, 429, 203, "none", 13.5, f'stroke="{LINE}"')
+    size = max(17, min(23, 23 * 382 / max(measure(p["title"], 23, "d"), 1)))
+    c.text(24, 46, fit(p["title"], size, 382, "d"), size, SAND, "d")
+    for j, ln in enumerate(wrap(p["desc"] or "Open the repository to see the code.", 16, 382, max_lines=3)):
+        c.text(24, 80 + j * 23, ln, 16, MIST)
+    c.rect(24, 152, 382, 1, LINE)
     when = date.fromisoformat(p["pushed"][:10])
     right = f"{MONTHS[when.month-1]} {when.year}"
     if p["stars"]:
         right = f"{p['stars']} star{'s' * (p['stars'] != 1)} · {right}"
-    c.text(406, 190, right, 14, MIST, "t", "end")
-    c.text(24, 190, fit(" / ".join(p["langs"]), 15, 370 - measure(right, 14), "b"), 15, SUN, "b")
+    c.text(406, 180, right, 14, MIST, "t", "end")
+    c.text(24, 180, fit(" / ".join(p["langs"]) or "Documentation", 15, 370 - measure(right, 14), "b"), 15, SUN, "b")
     c.save(f"project-{i+1}.svg")
 
 
@@ -207,7 +206,7 @@ def projects(d):
     for i, p in enumerate(items):
         project(i, p)
     cards = [f'  <a href="{escape(p["url"])}"><img src="profile/project-{i+1}.svg" width="49%" '
-             f'alt="{escape(" ".join((p["name"] + ". " + p["desc"]).split()))}" /></a>' for i, p in enumerate(items)]
+             f'alt="{escape(" ".join((p["title"] + ". " + p["desc"]).split()))}" /></a>' for i, p in enumerate(items)]
     cards = cards or [f'  <a href="https://github.com/{USER}?tab=repositories">See all my repositories</a>']
     rows = ['<p align="center">\n' + "\n".join(cards[i:i+2]) + "\n</p>" for i in range(0, len(cards), 2)]
     block = "<!-- projects:start -->\n" + "\n".join(rows) + "\n<!-- projects:end -->"

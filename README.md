@@ -20,16 +20,16 @@
 
 <!-- projects:start -->
 <p align="center">
-  <a href="https://github.com/Jopako/Perceptron-em-Astros-Luminosos"><img src="profile/project-1.svg" width="49%" alt="Perceptron-em-Astros-Luminosos." /></a>
-  <a href="https://github.com/Jopako/Altas"><img src="profile/project-2.svg" width="49%" alt="Altas." /></a>
+  <a href="https://github.com/Jopako/Perceptron-em-Astros-Luminosos"><img src="profile/project-1.svg" width="49%" alt="Perceptron for Stars. A hand-written perceptron that tells star candidates from noise in 7x7 pixel crops of astronomy photos." /></a>
+  <a href="https://github.com/Jopako/Altas"><img src="profile/project-2.svg" width="49%" alt="Altas. Turns static floor plans into interactive maps, so people can find their way around a campus. Team project." /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/Jopako/Aupostomato"><img src="profile/project-3.svg" width="49%" alt="Aupostomato." /></a>
-  <a href="https://github.com/Jopako/Bikes"><img src="profile/project-4.svg" width="49%" alt="Bikes." /></a>
+  <a href="https://github.com/Jopako/Aupostomato"><img src="profile/project-3.svg" width="49%" alt="Aupostomato. A browser roguelike that mixes poker and deck building, with a pushdown automaton driving the gameplay." /></a>
+  <a href="https://github.com/Jopako/Bikes"><img src="profile/project-4.svg" width="49%" alt="Bikes API. REST API for a bike rental shop: customers, bikes and rentals, with JWT authentication and Swagger docs." /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/Jopako/GAPI"><img src="profile/project-5.svg" width="49%" alt="GAPI." /></a>
-  <a href="https://github.com/Jopako/UsaAI"><img src="profile/project-6.svg" width="49%" alt="UsaAI." /></a>
+  <a href="https://github.com/Jopako/GAPI"><img src="profile/project-5.svg" width="49%" alt="GAPI. Project plan for a web platform to manage the official ordinances of IFC Videira. Team project." /></a>
+  <a href="https://github.com/Jopako/Sompur"><img src="profile/project-6.svg" width="49%" alt="Sompur. A desktop MP3 player where every song gets the cover, title and artist you choose. Built with Electron." /></a>
 </p>
 <!-- projects:end -->
 
@@ -51,5 +51,3 @@
 </p>
 
 <p align="center"><em>“A liberdade é como o sol: o bem maior do mundo.”</em><br/>Jorge Amado, <em>Capitães da Areia</em></p>
-
-<img src="profile/footer.svg" width="100%" alt="" />
