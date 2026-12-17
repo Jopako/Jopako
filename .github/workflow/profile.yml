@@ -1,0 +1,37 @@
+name: Update profile
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 9 * * *"   # todo dia, 06:23 em Brasilia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Draw everything
+        env:
+          # METRICS_TOKEN e opcional: so e preciso para contar repositorios privados
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
+        run: |
+          python profile/gen_assets.py
+          python profile/gen_stats.py
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all profile README.md ':!profile/__pycache__'
+          git diff --cached --quiet || git commit -m "Update profile"
+          git push
